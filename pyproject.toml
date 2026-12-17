@@ -1,0 +1,17 @@
+[project]
+name = "note-to-crm-agent"
+version = "0.1.0"
+description = "LangGraph agent that turns messy sales notes into clean CRM records, with evidence checks so nothing is invented."
+requires-python = ">=3.10"
+dependencies = ["langchain>=1.0", "langgraph>=1.0", "pydantic>=2"]
+
+[project.optional-dependencies]
+gemini = ["langchain-google-genai"]
+anthropic = ["langchain-anthropic"]
+openai = ["langchain-openai"]
+ollama = ["langchain-ollama"]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
